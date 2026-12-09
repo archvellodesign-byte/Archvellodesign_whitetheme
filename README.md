@@ -22,3 +22,13 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Project enquiry email
+
+The contact form sends enquiries to `info@archvellodesign.com` using Resend. To enable delivery:
+
+1. Create a Resend API key and verify the domain used by the sender address.
+2. Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` as server-side environment variables in the hosting platform. `RESEND_FROM_EMAIL` must be an address on the verified domain, for example `Archvello Design <enquiries@your-verified-domain.com>`.
+3. For local development, set both variables in the shell before running `npm run dev`. Do not use `VITE_` prefixes or expose the API key to the browser.
+
+The form reports success only after Resend accepts the message. If these variables are missing or email delivery fails, visitors are asked to email the business directly.

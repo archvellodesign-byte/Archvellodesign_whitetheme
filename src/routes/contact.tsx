@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import { createServerFn, useServerFn } from "@tanstack/react-start";
+import { env } from "node:process";
 import { z } from "zod";
 import { PageHero, SiteLayout } from "@/components/site/SiteLayout";
 
@@ -34,15 +36,65 @@ const enquirySchema = z.object({
   service: z.string().trim().min(1, "Please select a service"),
   projectSize: z.string().trim().min(1, "Please select an option"),
   timeline: z.string().trim().min(1, "Please select a timeline"),
-  requirements: z
-    .string()
-    .trim()
-    .min(10, "Please add a few details about the project")
-    .max(2000),
+  requirements: z.string().trim().min(10, "Please add a few details about the project").max(2000),
   consent: z.literal(true, { errorMap: () => ({ message: "Please accept to continue" }) }),
 });
 
 type EnquiryForm = z.infer<typeof enquirySchema>;
+
+const sendProjectEnquiry = createServerFn({ method: "POST" })
+  .validator((data: unknown) => enquirySchema.parse(data))
+  .handler(async ({ data }) => {
+    debugger
+    const apiKey = env["RESEND_API_KEY"];
+    const from = env["RESEND_FROM_EMAIL"];
+
+    if (!apiKey || !from) {
+      console.error("Project enquiry email delivery is missing its Resend configuration.");
+      throw new Error("Project enquiry email delivery is not configured.");
+    }
+
+    let response: Response;
+    try {
+      response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from,
+          to: ["info@archvellodesign.com"],
+          reply_to: data.email,
+          subject: "New project enquiry - Archvello Design",
+          text: [
+            "A new project enquiry was submitted through the website.",
+            "",
+            `Name: ${data.fullName}`,
+            `Company: ${data.company}`,
+            `Email: ${data.email}`,
+            `Phone / WhatsApp: ${data.phone || "Not provided"}`,
+            `Country: ${data.country || "Not provided"}`,
+            `Project type: ${data.projectType}`,
+            `Service required: ${data.service}`,
+            `Approx. project size: ${data.projectSize}`,
+            `Required timeline: ${data.timeline}`,
+            "",
+            "Project requirements:",
+            data.requirements,
+          ].join("\n"),
+        }),
+      });
+    } catch (error) {
+      console.error("Could not connect to the Resend email service.", error);
+      throw new Error("The email service is currently unavailable.");
+    }
+
+    if (!response.ok) {
+      console.error(`Resend rejected a project enquiry (HTTP ${response.status}).`);
+      throw new Error("The email provider could not deliver the project enquiry.");
+    }
+  });
 
 const emptyRaw: Record<keyof EnquiryForm, string | boolean> = {
   fullName: "",
@@ -59,6 +111,7 @@ const emptyRaw: Record<keyof EnquiryForm, string | boolean> = {
 };
 
 function ContactPage() {
+  const submitEnquiry = useServerFn(sendProjectEnquiry);
   const [values, setValues] = useState(emptyRaw);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [files, setFiles] = useState<string[]>([]);
@@ -100,13 +153,20 @@ function ContactPage() {
     }
     setErrors({});
     setSending(true);
-    await new Promise((r) => setTimeout(r, 600));
-    setSending(false);
     setSent(false);
-    setDeliveryError(
-      "Email delivery is being activated for info@archvellodesign.com. Please email us directly while setup is completed.",
-    );
-  };
+    setDeliveryError("");
+debugger
+    try {
+      await submitEnquiry({ data: result.data });
+      setSent(true);
+    } catch {
+      setDeliveryError(
+        "We couldn't send your enquiry right now. Please email info@archvellodesign.com directly.",
+      );
+    } finally {
+      setSending(false);
+    }
+      };
 
   const err = (name: string) =>
     errors[name] ? <span className="enquiry-error">{errors[name]}</span> : null;
