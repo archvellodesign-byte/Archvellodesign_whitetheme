@@ -45,6 +45,7 @@ type EnquiryForm = z.infer<typeof enquirySchema>;
 const sendProjectEnquiry = createServerFn({ method: "POST" })
   .validator((data: unknown) => enquirySchema.parse(data))
   .handler(async ({ data }) => {
+    debugger
     const apiKey = env["RESEND_API_KEY"];
     const from = env["RESEND_FROM_EMAIL"];
 
@@ -154,7 +155,7 @@ function ContactPage() {
     setSending(true);
     setSent(false);
     setDeliveryError("");
-
+debugger
     try {
       await submitEnquiry({ data: result.data });
       setSent(true);
@@ -165,7 +166,7 @@ function ContactPage() {
     } finally {
       setSending(false);
     }
-  };
+      };
 
   const err = (name: string) =>
     errors[name] ? <span className="enquiry-error">{errors[name]}</span> : null;
