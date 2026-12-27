@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import axios from "axios";
 import { z } from "zod";
 import { PageHero, SiteLayout } from "@/components/site/SiteLayout";
 
@@ -61,13 +62,14 @@ const emptyRaw: Record<keyof EnquiryForm, string | boolean> = {
 function ContactPage() {
   const [values, setValues] = useState(emptyRaw);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [files, setFiles] = useState<string[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [deliveryError, setDeliveryError] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
 
   const set = (name: keyof EnquiryForm, value: string | boolean) => {
+    setSent(false);
     setValues((v) => ({ ...v, [name]: value }));
     if (errors[name]) {
       setErrors((e) => {
@@ -85,8 +87,46 @@ function ContactPage() {
     if (issue) setErrors((e) => ({ ...e, [name]: issue.message }));
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSent(false);
+    setDeliveryError("");
+    const selected = Array.from(e.target.files ?? []);
+    const totalSize = selected.reduce((sum, file) => sum + file.size, 0);
+    let message = "";
+    if (selected.length > 5) {
+      message = "You can attach a maximum of 5 files.";
+    } else if (selected.some((file) => !/\.(pdf|dwg|dxf|zip|jpg|jpeg|png)$/i.test(file.name) || file.size === 0 || file.name.length > 200)) {
+      message = "Please select valid, non-empty supported files.";
+    } else if (totalSize > 2 * 1024 * 1024) {
+      message = "Total attachment size must not exceed 2 MB.";
+    }
+    if (message) {
+      setDeliveryError(message);
+      setFiles([]);
+      e.target.value = "";
+      return;
+    }
+    setFiles(selected);
+  };
+
+  const fileToBase64 = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const content = typeof reader.result === "string" ? reader.result.split(",")[1] : "";
+        if (content) resolve(content);
+        else reject(new Error("Unable to read attachment."));
+      };
+      reader.onerror = () => reject(new Error("Unable to read attachment."));
+      reader.onabort = () => reject(new Error("Attachment reading cancelled."));
+      reader.readAsDataURL(file);
+    });
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending) return;
+    setSent(false);
+    setDeliveryError("");
     const result = enquirySchema.safeParse(values);
     if (!result.success) {
       const next: Record<string, string> = {};
@@ -95,17 +135,38 @@ function ContactPage() {
         if (!next[key]) next[key] = issue.message;
       }
       setErrors(next);
-      setSent(false);
       return;
     }
     setErrors({});
     setSending(true);
-    await new Promise((r) => setTimeout(r, 600));
-    setSending(false);
-    setSent(false);
-    setDeliveryError(
-      "Email delivery is being activated for info@archvellodesign.com. Please email us directly while setup is completed.",
-    );
+    try {
+      const attachments = await Promise.all(files.map(async (file) => ({
+        filename: file.name,
+        content: await fileToBase64(file),
+      })));
+      const response = await axios.post<{ status: boolean; message?: string; email_id?: string }>(
+        "public/contact/send-mail.php",
+        { ...result.data, files: attachments },
+        { headers: { "Content-Type": "application/json" }, timeout: 30000 },
+      );
+      if (response.data?.status !== true) {
+        setDeliveryError(response.data?.message || "Unable to submit your enquiry.");
+        return;
+      }
+      setSent(true);
+      setValues({ ...emptyRaw });
+      setFiles([]);
+      setErrors({});
+      if (fileInput.current) fileInput.current.value = "";
+    } catch (error) {
+      setDeliveryError(
+        axios.isAxiosError(error) && typeof error.response?.data?.message === "string"
+          ? error.response.data.message
+          : "Unable to send your enquiry. Please try again.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   const err = (name: string) =>
@@ -122,6 +183,7 @@ function ContactPage() {
       <section className="enquiry-section">
         <div className="container">
           <form noValidate onSubmit={onSubmit} className="enquiry-form reveal">
+            <fieldset disabled={sending} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
             {/* 01 — Contact details */}
             <div className="enquiry-block">
               <p className="enquiry-step">
@@ -310,7 +372,7 @@ function ContactPage() {
                     <div>
                       <p className="enquiry-attach__title">Attach project files</p>
                       <p className="enquiry-attach__hint">
-                        {files.length > 0 ? files.join(", ") : "PDF, DWG, DXF, ZIP, JPG or PNG"}
+                        {files.length > 0 ? files.map((file) => file.name).join(", ") : "PDF, DWG, DXF, ZIP, JPG or PNG"}
                       </p>
                     </div>
                     <div className="enquiry-attach__actions">
@@ -321,7 +383,14 @@ function ContactPage() {
                       >
                         Choose files
                       </button>
-                      <span className="enquiry-attach__optional">Optional</span>
+                      {files.length > 0 && (
+                        <button type="button" className="enquiry-attach__btn" onClick={() => {
+                          setFiles([]);
+                          setDeliveryError("");
+                          if (fileInput.current) fileInput.current.value = "";
+                        }}>Remove files</button>
+                      )}
+                      <span className="enquiry-attach__optional">Optional · Max 5 files, 2 MB total</span>
                     </div>
                     <input
                       ref={fileInput}
@@ -329,9 +398,8 @@ function ContactPage() {
                       multiple
                       accept=".pdf,.dwg,.dxf,.zip,.jpg,.jpeg,.png"
                       hidden
-                      onChange={(e) =>
-                        setFiles(Array.from(e.target.files ?? []).map((f) => f.name))
-                      }
+                      onChange={handleFileChange}
+                      disabled={sending}
                     />
                   </div>
                 </div>
@@ -375,6 +443,7 @@ function ContactPage() {
                 </button>
               </div>
             </div>
+            </fieldset>
           </form>
         </div>
       </section>
