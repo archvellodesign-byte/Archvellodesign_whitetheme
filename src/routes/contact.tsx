@@ -145,7 +145,7 @@ function ContactPage() {
         content: await fileToBase64(file),
       })));
       const response = await axios.post<{ status: boolean; message?: string; email_id?: string }>(
-        "public/contact/send-mail.php",
+        "contact/send-mail.php",
         { ...result.data, files: attachments },
         { headers: { "Content-Type": "application/json" }, timeout: 30000 },
       );
