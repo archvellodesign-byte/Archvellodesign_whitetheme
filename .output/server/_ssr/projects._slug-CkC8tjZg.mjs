@@ -1,8 +1,8 @@
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
 import { b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as SiteLayout, t as PageHero } from "./SiteLayout-CJ4aGKVf.mjs";
-import { i as projects, n as Route } from "./router-BqVpvMw7.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/projects._slug-CcebiJ9u.js
+import { i as projects, n as Route } from "./router-wYnZN0yU.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/projects._slug-CkC8tjZg.js
 var import_jsx_runtime = require_jsx_runtime();
 function ProjectDetail() {
 	const { project } = Route.useLoaderData();

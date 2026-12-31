@@ -1,6 +1,6 @@
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
 import { n as SiteLayout, t as PageHero } from "./SiteLayout-CJ4aGKVf.mjs";
-import { o as team } from "./router-BqVpvMw7.mjs";
+import { o as team } from "./router-wYnZN0yU.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/team-BLCBvU4H.js
 var import_jsx_runtime = require_jsx_runtime();
 function TeamPage() {

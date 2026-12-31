@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-6ax9verc.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-g3L2-Io1.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/__root.tsx",
@@ -11,61 +11,61 @@ var tsrStartManifest = () => ({ routes: {
 			"/projects",
 			"/team"
 		],
-		preloads: ["/assets/index-ACm4FjJu.js"],
+		preloads: ["/assets/index-DMge4ufC.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-ACm4FjJu.js"
+			src: "/assets/index-DMge4ufC.js"
 		} }]
 	},
 	"/": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/index.tsx",
 		children: void 0,
-		preloads: ["/assets/routes-BSaIq8Ew.js", "/assets/SiteLayout-yOO0Q8SJ.js"]
+		preloads: ["/assets/routes-MQHi-1m9.js", "/assets/SiteLayout-1LVRxO8x.js"]
 	},
 	"/about": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/about.tsx",
 		children: void 0,
-		preloads: ["/assets/about-DXaTB2oY.js", "/assets/SiteLayout-yOO0Q8SJ.js"]
+		preloads: ["/assets/about-bWoFM8ZH.js", "/assets/SiteLayout-1LVRxO8x.js"]
 	},
 	"/blog": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/blog.tsx",
 		children: void 0,
-		preloads: ["/assets/blog-Co1rKfqE.js", "/assets/SiteLayout-yOO0Q8SJ.js"]
+		preloads: ["/assets/blog-BBcVPkTQ.js", "/assets/SiteLayout-1LVRxO8x.js"]
 	},
 	"/careers": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/careers.tsx",
 		children: void 0,
-		preloads: ["/assets/careers-DgXU7BAU.js", "/assets/SiteLayout-yOO0Q8SJ.js"]
+		preloads: ["/assets/careers-ejR-nhaP.js", "/assets/SiteLayout-1LVRxO8x.js"]
 	},
 	"/contact": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/contact.tsx",
 		children: void 0,
-		preloads: ["/assets/contact-Dumsh5sG.js", "/assets/SiteLayout-yOO0Q8SJ.js"]
+		preloads: ["/assets/contact-DBrHCqNu.js", "/assets/SiteLayout-1LVRxO8x.js"]
 	},
 	"/projects": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/projects.tsx",
 		children: ["/projects/$slug", "/projects/"],
-		preloads: ["/assets/projects-WqwAD28M.js"]
+		preloads: ["/assets/projects-_Ty3Kpk7.js"]
 	},
 	"/team": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/team.tsx",
 		children: void 0,
-		preloads: ["/assets/team-B0ahx2Ah.js", "/assets/SiteLayout-yOO0Q8SJ.js"]
+		preloads: ["/assets/team-B82kUuA1.js", "/assets/SiteLayout-1LVRxO8x.js"]
 	},
 	"/projects/$slug": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/projects.$slug.tsx",
 		children: void 0,
 		preloads: [
-			"/assets/projects._slug-Ccz2y0al.js",
-			"/assets/SiteLayout-yOO0Q8SJ.js",
-			"/assets/projects._slug-pTHMMWua.js"
+			"/assets/projects._slug-BB8Eq8oH.js",
+			"/assets/SiteLayout-1LVRxO8x.js",
+			"/assets/projects._slug-xYIgBSxE.js"
 		]
 	},
 	"/projects/": {
 		filePath: "D:/Archvellodesign_whitetheme/src/routes/projects.index.tsx",
 		children: void 0,
-		preloads: ["/assets/projects.index-BKyGX7E9.js", "/assets/SiteLayout-yOO0Q8SJ.js"]
+		preloads: ["/assets/projects.index-Dpb6RJmn.js", "/assets/SiteLayout-1LVRxO8x.js"]
 	}
 } });
 //#endregion

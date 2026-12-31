@@ -3,7 +3,7 @@ import { t as axios } from "../_libs/axios+[...].mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { n as SiteLayout, t as PageHero } from "./SiteLayout-CJ4aGKVf.mjs";
 import { n as objectType, r as stringType, t as literalType } from "../_libs/zod.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/contact-Bw0rJ52w.js
+//#region node_modules/.nitro/vite/services/ssr/assets/contact-kb4_RsTt.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var enquirySchema = objectType({
@@ -111,7 +111,7 @@ function ContactPage() {
 				filename: file.name,
 				content: await fileToBase64(file)
 			})));
-			const response = await axios.post("public/contact/send-mail.php", {
+			const response = await axios.post("contact/send-mail.php", {
 				...result.data,
 				files: attachments
 			}, {

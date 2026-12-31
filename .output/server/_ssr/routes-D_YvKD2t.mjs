@@ -2,7 +2,7 @@ import { o as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { b as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as SiteLayout } from "./SiteLayout-CJ4aGKVf.mjs";
-import { i as projects, s as testimonials } from "./router-BqVpvMw7.mjs";
+import { i as projects, s as testimonials } from "./router-wYnZN0yU.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/routes-D_YvKD2t.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();

@@ -172,7 +172,7 @@ var testimonials = [
 	}
 ];
 //#endregion
-//#region node_modules/.nitro/vite/services/ssr/assets/router-BqVpvMw7.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-wYnZN0yU.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var styles_default = "/assets/styles-SUYjyN87.css";
@@ -465,7 +465,7 @@ var Route$5 = createFileRoute("/careers")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-var $$splitComponentImporter$4 = () => import("./contact-Bw0rJ52w.mjs");
+var $$splitComponentImporter$4 = () => import("./contact-kb4_RsTt.mjs");
 var Route$4 = createFileRoute("/contact")({
 	head: () => ({ meta: [
 		{ title: "Contact | Request a Quote | Archvello Design" },
@@ -561,7 +561,7 @@ var Route$1 = createFileRoute("/projects/")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./projects._slug-CcebiJ9u.mjs");
+var $$splitComponentImporter = () => import("./projects._slug-CkC8tjZg.mjs");
 var $$splitNotFoundComponentImporter = () => import("./projects._slug-CHwkm8i8.mjs");
 var Route = createFileRoute("/projects/$slug")({
 	loader: ({ params }) => {
